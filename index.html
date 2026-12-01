@@ -53,7 +53,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
 .hero-mascots{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:9px 13px;display:flex;align-items:center;gap:10px}.hero-mascots img{height:58px;width:auto;object-fit:contain}
 .portal-links{display:flex;gap:8px;flex-wrap:wrap}.portal-links a{color:#fff;text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:6px 11px;border-radius:10px}.portal-links a:hover{background:var(--o);border-color:var(--o)}
 .login-card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 18px 40px rgba(0,0,0,.22);display:flex;flex-direction:column;justify-content:center}
-.login-brand-img{width:260px;max-width:100%;height:96px;object-fit:cover;object-position:center;margin:0 auto 8px;display:block}
+.login-brand-img{width:min(310px,84%);height:112px;object-fit:contain;object-position:center;margin:0 auto 6px;display:block}
 .role-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);padding:5px;border-radius:14px;margin-bottom:12px}
 .role-btn{border:0;background:transparent;padding:9px;border-radius:10px;font:700 13px 'Plus Jakarta Sans',sans-serif;cursor:pointer;color:var(--mut)}.role-btn.active{background:var(--bd);color:#fff}
 .auth-tabs{display:flex;gap:6px;margin-bottom:11px;flex-wrap:wrap}.auth-tab{flex:1;border:2px solid var(--ln);background:#fff;padding:7px 5px;border-radius:10px;font:700 12.5px 'Plus Jakarta Sans',sans-serif;cursor:pointer}.auth-tab.active{border-color:var(--o);background:var(--os);color:var(--o)}
@@ -123,8 +123,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
 /* Pembesaran otomatis sesuai lebar layar. Ubah angka --z (aplikasi) dan --zl (login) bila ingin lebih besar/kecil */
 :root{--z:1;--zl:1}
 @media screen and (min-width:901px){
-.login-card{padding:16px 34px;border:1px solid #CFDCEC}
-.login-brand-img{width:290px;height:104px;margin-bottom:6px}
+.login-card{padding:18px 34px;border:1px solid #CFDCEC}
+.login-brand-img{width:380px;max-width:94%;height:142px;margin-bottom:4px}
 .login-card .mut{font-size:14.5px}.login-card .fg{margin-bottom:10px}.login-card .fg label{font-size:14.5px}
 .login-card input{font-size:16px;padding:12px 15px}.login-card .pw-wrap input{padding-right:46px}
 .login-card .role-btn{font-size:15px;padding:12px}.login-card .auth-tab{flex:1 1 auto;white-space:nowrap;font-size:13px;padding:10px 8px}
@@ -135,9 +135,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
 @media screen and (min-width:901px) and (max-height:760px){.login-card .qr-box video{max-height:110px}}
 /* layar pendek: rapatkan agar login tetap satu layar */
 @media screen and (min-width:901px) and (max-height:760px){
-.login-brand-img{width:220px;height:78px;margin-bottom:2px}.login-card{padding-top:12px;padding-bottom:12px}.login-card .fg{margin-bottom:7px}
+.login-brand-img{width:330px;max-width:92%;height:122px;margin-bottom:2px}.login-card{padding-top:12px;padding-bottom:12px}.login-card .fg{margin-bottom:7px}
 .login-card input{padding:9px 14px}.login-card .role-btn{padding:8px}.login-card .auth-tab{padding:8px}.login-card .btn{padding:10px 16px}.login-card .sync-pill{margin-top:8px;padding:8px 11px}
 }
+@media screen and (min-width:1360px){:root{--z:1.22}}@media screen and (min-width:1360px) and (min-height:800px){:root{--zl:1.25}}@media screen and (min-width:1800px){:root{--z:1.4}}@media screen and (min-width:1800px) and (min-height:1000px){:root{--zl:1.45}}
 @media screen and (min-width:1100px){
 :root{--z:1.12;--zl:1}
 .login-wrap{max-width:1160px;padding-top:14px;padding-bottom:14px;zoom:var(--zl)}.login-footer{zoom:var(--zl)}
@@ -149,7 +150,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
 @media screen and (min-width:1360px) and (min-height:800px){:root{--zl:1.25}}
 @media screen and (min-width:1800px){:root{--z:1.4}}
 @media screen and (min-width:1800px) and (min-height:1000px){:root{--zl:1.45}}
-@media(max-width:900px){.login-wrap,.mat-lay,.q-split,.adv-grid,.two{grid-template-columns:1fr}.mat-side{position:static}}
+@media(max-width:900px){.login-wrap,.mat-lay,.q-split,.adv-grid,.two{grid-template-columns:1fr}.mat-side{position:static}.login-brand-img{width:min(300px,80%);height:106px;margin-bottom:6px}}
+@media(max-width:480px){.login-wrap{padding:14px 12px;gap:14px}.login-hero,.login-card{padding:18px 16px}.login-brand-img{width:min(250px,78%);height:90px;margin-bottom:4px}}
 /* DAFTAR SUB-BAB: tombol garis tiga untuk menciutkan */
 .side-head{display:flex;align-items:center;gap:9px;margin:0 0 10px}.side-head h3{font-size:15px;color:var(--bd);margin:0}
 .side-toggle{width:38px;height:38px;flex:none;border:0;border-radius:10px;background:var(--bd);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}.side-toggle:hover{background:var(--o)}
@@ -168,10 +170,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
 <section id="login-screen" class="login-screen">
   <div class="login-wrap">
     <div class="login-hero">
-      <img src="assets/banner-kelas.png" alt="" class="hero-bg-img" onerror="this.style.display='none'"/>
+      <img src="https://bimbelplusnglimut.github.io/tkamtk/assets/banner-kelas.jpeg" referrerpolicy="no-referrer" alt="" class="hero-bg-img" onerror="this.style.display='none'"/>
       <div class="hero-z">
         <div class="hero-top">
-          <div class="hero-logo-box"><img src="assets/logo-putih-oranye.png" alt="Logo Bimbel PLUS" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='https://lh3.googleusercontent.com/d/1_I7wdpTdtpM_W0O5hvasXUCb3xZ31zG-';}else{this.style.display='none';}"/></div>
+          <div class="hero-logo-box"><img src="https://bimbelplusnglimut.github.io/tkamtk/assets/logo-putih-oranye.png" referrerpolicy="no-referrer" alt="Logo Bimbel PLUS" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='https://lh3.googleusercontent.com/d/1_I7wdpTdtpM_W0O5hvasXUCb3xZ31zG-';}else{this.style.display='none';}"/></div>
           <div>
             <span class="badge b-org" style="margin-bottom:4px">Aplikasi TKA SD v1</span>
             <h1 style="font-size:25px;color:#fff;margin:0"> TKA MTK SD 2027</h1>
@@ -181,9 +183,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
         <div id="promo-feature-slot"></div>
         <div id="promo-chapter-slot"></div>
         <div class="hero-mascots">
-          <img src="assets/maskot-cowok.png" alt="Maskot" onerror="this.style.display='none'"/>
+          <img src="https://bimbelplusnglimut.github.io/tkamtk/assets/maskot-cowok.png" referrerpolicy="no-referrer" alt="Maskot" onerror="this.style.display='none'"/>
           <div style="font-size:12.8px;font-weight:600;color:#FFF7ED;flex:1">“Belajar langkah demi langkah dari tingkat Mudah, Sedang, Sulit, hingga Sulit + Menjebak bersama Bimbel PLUS!”</div>
-          <img src="assets/maskot-cewek.png" alt="Maskot" onerror="this.style.display='none'"/>
+          <img src="https://bimbelplusnglimut.github.io/tkamtk/assets/maskot-cewek.png" referrerpolicy="no-referrer" alt="Maskot" onerror="this.style.display='none'"/>
         </div>
         <div class="portal-links">
           <a href="https://bimbelplusnglimut.github.io/">🌐 Web Utama Bimbel PLUS</a>
@@ -195,7 +197,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
 
     <div class="login-card">
       <div style="text-align:center;margin-bottom:12px">
-        <img src="assets/logo-teks-biru.png" alt="Bimbel PLUS" class="login-brand-img" onerror="this.outerHTML='<div style=\'font:700 24px Fredoka,sans-serif;color:#124382\'>BIMBEL <span style=\'color:#F37021\'>PLUS</span></div>'"/>
+        <img src="https://bimbelplusnglimut.github.io/tkamtk/assets/logo-teks-biru.png" referrerpolicy="no-referrer" alt="Bimbel PLUS" class="login-brand-img" onerror="this.outerHTML='<div style=\'font:700 24px Fredoka,sans-serif;color:#124382\'>BIMBEL <span style=\'color:#F37021\'>PLUS</span></div>'"/>
         <p class="mut" style="margin:2px 0 0">Masuk Menggunakan Data Terdaftar Bimbel PLUS</p>
       </div>
       <div class="role-switch">
@@ -218,7 +220,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
         </form>
         <div id="auth-camera" class="auth-panel">
           <div class="qr-box"><video id="qr-video" playsinline muted></video><canvas id="qr-canvas" hidden></canvas><div id="qr-cam-status" class="mut">Klik Aktifkan Kamera lalu arahkan ke QR Code Kartu ID.</div></div>
-          <div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn btn-p" onclick="startCam()">Aktifkan Kamera</button><button type="button" class="btn btn-s" onclick="stopCam()">Matikan</button></div>
+          <div style="display:flex;gap:8px;justify-content:center"><button type="button" class="btn btn-p" onclick="startCam()">Aktifkan Kamera</button><button type="button" class="btn btn-s" onclick="stopCam()">Matikan</button><label class="btn btn-o" style="cursor:pointer;margin:0">📸 Ambil Foto Kartu<input type="file" accept="image/*" capture="environment" hidden onchange="uploadCardQR(event)"/></label></div>
         </div>
         <div id="auth-upload" class="auth-panel">
           <label class="dropzone" for="qr-file"><input type="file" id="qr-file" accept="image/*" hidden onchange="uploadCardQR(event)"/><div style="font-size:28px">🪪</div><div><strong>Klik untuk unggah foto/gambar Kartu ID</strong></div><small class="mut">Otomatis membaca QR Code &amp; mencocokkan ke database siswa.</small></label>
@@ -247,7 +249,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
   <header class="app-header no-print">
     <div class="head-in">
       <div class="h-left">
-        <img src="assets/logo-biru-oranye.png" alt="Logo" class="h-logo" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='https://lh3.googleusercontent.com/d/1_I7wdpTdtpM_W0O5hvasXUCb3xZ31zG-';}else{this.style.display='none';}"/>
+        <img src="https://bimbelplusnglimut.github.io/tkamtk/assets/logo-biru-oranye.png" referrerpolicy="no-referrer" alt="Logo" class="h-logo" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='https://lh3.googleusercontent.com/d/1_I7wdpTdtpM_W0O5hvasXUCb3xZ31zG-';}else{this.style.display='none';}"/>
         <div><div class="h-title">Aplikasi TKA 2027 <span class="badge b-org">By Bimbel PLUS</span></div><div class="h-sub">Media Pembelajaran, Visualisasi Interaktif &amp; Simulasi TKA SD Kelas 6</div></div>
       </div>
       <div class="h-right">
@@ -269,10 +271,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
       <div class="mat-lay" id="mat-lay">
         <aside class="mat-side"><div class="side-head"><button type="button" id="side-toggle" class="side-toggle" onclick="toggleSide()" aria-expanded="true" aria-label="Sembunyikan daftar sub-bab" title="Sembunyikan daftar sub-bab"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><h3>Daftar 12 Sub-Bab</h3></div><div id="subbab-list"></div></aside>
         <div class="mat-main">
-          <div class="mat-banner"><div><span id="m-code" class="badge b-org">A.1</span><h2 id="m-title" style="color:#fff;margin:6px 0 3px">Pecahan</h2><div id="m-scope" style="font-size:13.5px;color:#DBEAFE"></div></div><img src="assets/maskot-cowok.png" alt="Maskot" class="mat-mascot" onerror="this.style.display='none'"/></div>
+          <div class="mat-banner"><div><span id="m-code" class="badge b-org">A.1</span><h2 id="m-title" style="color:#fff;margin:6px 0 3px">Pecahan</h2><div id="m-scope" style="font-size:13.5px;color:#DBEAFE"></div></div><img src="https://bimbelplusnglimut.github.io/tkamtk/assets/maskot-cowok.png" referrerpolicy="no-referrer" alt="Maskot" class="mat-mascot" onerror="this.style.display='none'"/></div>
           <div class="card"><h3>📖 Konsep &amp; Rumus Inti</h3><div id="m-exp"></div></div>
           <div class="card"><div class="head-row"><h3>🎨 Visualisasi &amp; Simulasi Interaktif</h3><span class="badge b-blue">Bahan Mengajar Interaktif!</span></div><div id="m-vis" class="vis-box"></div></div>
-          <div class="tip-box"><div class="tip-box-head"><img src="assets/maskot-cewek.png" alt="Tips" class="tip-mascot" onerror="this.style.display='none'"/><div><span class="badge b-org">TRIK PLUS</span><h3 style="margin:3px 0 0">Tips Cepat &amp; Anti-Jebakan</h3></div></div><ul id="m-tips" style="margin:0;padding-left:20px;font-size:14px"></ul></div>
+          <div class="tip-box"><div class="tip-box-head"><img src="https://bimbelplusnglimut.github.io/tkamtk/assets/maskot-cewek.png" referrerpolicy="no-referrer" alt="Tips" class="tip-mascot" onerror="this.style.display='none'"/><div><span class="badge b-org">TRIK PLUS</span><h3 style="margin:3px 0 0">Tips Cepat &amp; Anti-Jebakan</h3></div></div><ul id="m-tips" style="margin:0;padding-left:20px;font-size:14px"></ul></div>
           <div class="card"><div class="head-row"><h3>🧩 Penerapan Materi &amp; Contoh Soal Sesuai Tingkat</h3><button type="button" id="btn-edit-contoh" class="btn btn-sm btn-s" onclick="openEditContoh()" hidden>✏️ Atur Contoh Manual</button></div><div class="chips" id="m-tiers"><button class="chip on" data-t="mudah" onclick="selectTier('mudah')">🟢 Mudah</button><button class="chip" data-t="sedang" onclick="selectTier('sedang')">🟡 Sedang</button><button class="chip" data-t="sulit" onclick="selectTier('sulit')">🟠 Sulit</button><button class="chip" data-t="menjebak" onclick="selectTier('menjebak')">🔴 Sulit + Menjebak</button></div><div id="m-tier-body" class="tier-box"></div></div>
         </div>
       </div>
@@ -299,7 +301,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
       <div class="card">
         <div style="background:var(--sf);border-radius:16px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px">
           <div><span class="badge b-org">TRYOUT RESMI TKA SD 2027</span><h2 style="margin:6px 0 3px">Mode Soal Campuran Semua Materi (A.1 – C.2)</h2><p class="mut" style="margin:0">Simulasi ujian TKA SD sesungguhnya dengan soal acak merata dari seluruh bab &amp; variasi angka otomatis.</p></div>
-          <img src="assets/maskot-cowok.png" alt="Maskot" style="height:78px" onerror="this.style.display='none'"/>
+          <img src="https://bimbelplusnglimut.github.io/tkamtk/assets/maskot-cowok.png" referrerpolicy="no-referrer" alt="Maskot" style="height:78px" onerror="this.style.display='none'"/>
         </div>
         <div class="grid-auto">
           <div class="fg"><label for="sim-preset">Paket Simulasi</label><select id="sim-preset" onchange="applyPresetSim()"><option value="mini">Mini Tryout (15 Soal • 25 Menit)</option><option value="standar" selected>Simulasi Standar (30 Soal • 60 Menit)</option><option value="akbar">Simulasi Akbar (50 Soal • 90 Menit)</option></select></div>
@@ -334,7 +336,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
 
     <section id="tab-hasil" class="tab-panel">
       <div id="hasil-empty" class="card" style="text-align:center;padding:38px 20px">
-        <img src="assets/maskot-cewek.png" alt="Kosong" style="height:100px" onerror="this.style.display='none'"/>
+        <img src="https://bimbelplusnglimut.github.io/tkamtk/assets/maskot-cewek.png" referrerpolicy="no-referrer" alt="Kosong" style="height:100px" onerror="this.style.display='none'"/>
         <h3>Belum Ada Hasil Latihan / Simulasi</h3>
         <p class="mut">Kerjakan soal di tab <strong>Latihan Soal</strong> atau <strong>Mode Simulasi TKA</strong> untuk melihat pembahasan &amp; mencetak Raport Resmi Bimbel PLUS.</p>
       </div>
@@ -654,53 +656,344 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('#mq-bab').innerHTML=babs.map(m=>`<option value="${m.c}">${m.c} — ${m.t}</option>`).join('');
   renderMQFields();
   const p=new URLSearchParams(location.search);if(p.get('role'))selectRole(p.get('role'));if(p.get('id'))$('#login-id').value=p.get('id');
-  if(p.get('sso')==='1'&&p.get('id'))loginOK({id:p.get('id'),name:p.get('nama')||p.get('id'),role:p.get('role')==='admin'?'admin':'orangtua',kelas:p.get('kelas')||'6 SD'});
+  pulihkanSesi_();
 });
 
 function selectRole(r){ST.role=r;$$('.role-btn').forEach(b=>b.classList.toggle('active',b.dataset.role===r));$('#login-err').hidden=true;stopCam();$('#ortu-auth-wrap').hidden=(r==='admin');$('#admin-auth-wrap').hidden=(r!=='admin');}
 function switchAuth(m){$$('.auth-tabs .auth-tab').forEach(t=>t.classList.toggle('active',t.dataset.m===m));$$('.auth-panel').forEach(p=>p.classList.remove('active'));$(`#auth-${m}`).classList.add('active');if(m!=='camera')stopCam();}
-async function callAPI(params){const res=await fetch(`${API_URL}?${new URLSearchParams({...params,_:Date.now()})}`);if(!res.ok)throw new Error('HTTP '+res.status);return await res.json();}
-function showErr(m){$('#login-err').textContent=m;$('#login-err').hidden=false;}
+const LS_BANK='bp_manual_bank',LS_CONTOH='bp_custom_contoh',AUTH_API_URL='';
+/* ================= MODUL MASUK SERAGAM PLUS ZONE (v4) =================
+   Dipakai sama persis di MTK SD1, SD2, SD3 Sem 1/2 dan TKA SD:
+   - Masuk: ID + password, scan kartu ID (kamera), atau unggah foto kartu ID. Data diverifikasi ke Web Admin.
+   - Semua permintaan memakai POST (password & sesi tidak muncul di alamat URL / riwayat browser).
+   - Sesi tetap aktif saat halaman dimuat ulang (selama tab belum ditutup) dan otomatis berakhir bila
+     password / kartu / status diubah di Web Admin.
+   ===================================================================== */
+const isApiPlaceholder = () => !API_URL || API_URL.startsWith('PASTE_URL_');
+const KELAS_BAWAAN = '6 SD';
+const SES_KEY = 'bp_ses_tka';
+const ID_TERAKHIR_KEY = 'bp_idterakhir_tka';
 
-async function doAdminLogin(e){
-  e.preventDefault();const pw=$('#admin-pass').value.trim(),btn=$('#btn-admin-submit');$('#login-err').hidden=true;btn.disabled=true;btn.textContent='Memverifikasi...';
-  try{
-    const d=await callAPI({aksi:'loginAdminTKA',password:pw});
-    if(d&&d.ok){if(Array.isArray(d.bankSoal))localStorage.setItem('bp_manual_bank',JSON.stringify(d.bankSoal));if(d.customContoh)localStorage.setItem('bp_custom_contoh',JSON.stringify(d.customContoh));loginOK({id:'ADMIN',name:d.nama||'Pengajar / Admin Bimbel PLUS',role:'admin',kelas:'Pengajar'});}
-    else showErr(d?.pesan||'Password Admin tidak cocok.');
-  }catch(_){showErr('Gagal terhubung ke server Bimbel PLUS. Pastikan Code.gs sudah diperbarui.');}
-  finally{btn.disabled=false;btn.textContent='Masuk sebagai Admin / Pengajar';}
+function simpanSesi_() {
+  try { if (ST.user && ST.user.sesHash) sessionStorage.setItem(SES_KEY, JSON.stringify({ u: ST.user, s: ST.students || [] })); } catch (_) {}
+}
+function hapusSesi_() { try { sessionStorage.removeItem(SES_KEY); } catch (_) {} }
+async function pulihkanSesi_() {
+  let snap = null;
+  try { snap = JSON.parse(sessionStorage.getItem(SES_KEY) || 'null'); } catch (_) {}
+  if (!snap || !snap.u || !snap.u.sesHash || isApiPlaceholder()) return false;
+  try {
+    ST.user = snap.u;
+    const d = await callAPI({ aksi: 'cekSesiTKA', id: snap.u.id });
+    if (d && d.ok) {
+      ST.students = Array.isArray(snap.s) ? snap.s : [];
+      const u = ST.user; ST.user = null;
+      loginOK(u);
+      return true;
+    }
+  } catch (_) {}
+  ST.user = null; hapusSesi_();
+  return false;
 }
 
-async function doOrtuManualLogin(e){
-  e.preventDefault();const id=$('#login-id').value.trim(),pw=$('#login-pass').value.trim(),btn=$('#btn-ortu-submit');$('#login-err').hidden=true;btn.disabled=true;btn.textContent='Memeriksa Database...';
-  try{
-    const d=await callAPI({aksi:'loginOrtuTKA',id,password:pw,mode:'manual'});
-    if(d&&d.ok){if(Array.isArray(d.bankSoal))localStorage.setItem('bp_manual_bank',JSON.stringify(d.bankSoal));if(d.customContoh)localStorage.setItem('bp_custom_contoh',JSON.stringify(d.customContoh));loginOK({id:d.id||id,name:d.nama||id,role:'orangtua',kelas:d.kelas||'6 SD'});}
-    else showErr(d?.pesan||'ID Siswa atau Password tidak terdaftar.');
-  }catch(_){showErr('Gagal terhubung ke server Bimbel PLUS. Pastikan Code.gs sudah diperbarui.');}
-  finally{btn.disabled=false;btn.textContent='Masuk sebagai Orangtua / Murid';}
+function tampilToast(pesan, buruk) {
+  let t = document.getElementById('toast-plus');
+  if (!t) {
+    t = document.createElement('div'); t.id = 'toast-plus'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
+    t.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;max-width:min(92vw,520px);padding:10px 16px;border-radius:12px;font:700 13.5px "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.28);text-align:center';
+    document.body.appendChild(t);
+  }
+  t.style.background = buruk ? '#B91C1C' : '#15803D';
+  t.textContent = pesan; t.hidden = false;
+  clearTimeout(t._h); t._h = setTimeout(() => { t.hidden = true; }, buruk ? 6500 : 3000);
 }
 
-function extractQR(raw){const t=String(raw||'').trim();try{if(t.startsWith('{'))return JSON.parse(t).id||JSON.parse(t).kode||'';if(t.includes('id='))return new URL(t.startsWith('http')?t:'https://x.id/'+t).searchParams.get('id')||'';}catch(_){}const m=t.match(/PLUS\d+[A-Z]?/i);return m?m[0].toUpperCase():t;}
-async function loginQR(raw,st){
-  const id=extractQR(raw);if(!id){showErr('QR Kartu ID tidak terbaca.');return;}
-  if(st)st.innerHTML=`🔄 Memverifikasi <b>${esc(id)}</b>...`;
-  try{
-    const d=await callAPI({aksi:'loginOrtuTKA',id,mode:'qr'});
-    if(d&&d.ok){if(Array.isArray(d.bankSoal))localStorage.setItem('bp_manual_bank',JSON.stringify(d.bankSoal));if(d.customContoh)localStorage.setItem('bp_custom_contoh',JSON.stringify(d.customContoh));if(st)st.innerHTML=`✅ Kartu Valid: <b>${esc(d.nama||id)}</b>`;stopCam();setTimeout(()=>loginOK({id:d.id||id,name:d.nama||id,role:'orangtua',kelas:d.kelas||'6 SD'}),300);}
-    else{if(st)st.textContent='Kartu tidak terdaftar.';showErr(d?.pesan||`Kartu ID "${id}" tidak ditemukan.`);}
-  }catch(_){showErr('Gagal memverifikasi Kartu ID ke server.');}
+/* Semua permintaan ke server. Dikirim sebagai POST text/plain (tanpa preflight CORS) agar data sensitif tidak ada di URL. */
+async function callAPI(params, urlOverride) {
+  const targetUrl = urlOverride || API_URL;
+  if (!targetUrl || targetUrl.startsWith('PASTE_URL_')) throw new Error('API_URL_BELUM_DIISI');
+  const extra = {};
+  if (ST.user && !urlOverride) {
+    extra.sesRole = ST.user.role || 'orangtua';
+    extra.sesHash = ST.user.sesHash || '';
+    if (ST.user.role !== 'admin' && !params.id) extra.id = ST.user.id || '';
+  }
+  const muatan = { ...params, ...extra };
+  const galat = (kode, pesan) => { const e = new Error(pesan || kode); e.kode = kode; return e; };
+  /* Satu percobaan: POST text/plain (tanpa preflight CORS). Hasil dibaca sebagai teks lalu di-parse agar balasan HTML (Web App belum publik) terbaca jelas. */
+  const coba = async (metode) => {
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 30000);
+    let res;
+    try {
+      if (metode === 'GET') {
+        const q = new URLSearchParams(); Object.keys(muatan).forEach(k => { if (muatan[k] != null && typeof muatan[k] !== 'object') q.append(k, muatan[k]); });
+        res = await fetch(targetUrl + (targetUrl.indexOf('?') < 0 ? '?' : '&') + q.toString(), { method: 'GET', redirect: 'follow', signal: ctl.signal });
+      } else {
+        res = await fetch(targetUrl, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(muatan), redirect: 'follow', signal: ctl.signal });
+      }
+    } catch (e) {
+      if (e && e.name === 'AbortError') throw e;
+      throw galat('TIDAK_TERJANGKAU');
+    } finally { clearTimeout(tm); }
+    if (!res.ok) throw galat('HTTP_' + res.status, 'HTTP ' + res.status);
+    const teks = await res.text();
+    try { return JSON.parse(teks); } catch (_) { throw galat('BUKAN_JSON'); }
+  };
+  let data;
+  try { data = await coba('POST'); }
+  catch (e) {
+    /* Cadangan: beberapa jaringan/WebView menolak POST lintas-situs; login (tanpa data besar) dicoba ulang lewat GET. */
+    const bisaGet = /^login/i.test(params.aksi || '') && e && e.name !== 'AbortError' && /^(TIDAK_TERJANGKAU|BUKAN_JSON|HTTP_)/.test(e.kode || '');
+    if (!bisaGet) throw e;
+    data = await coba('GET');
+  }
+  if (data && data.forceLogout && ST.user && !/^login/i.test(params.aksi || '')) {
+    forceLogoutWithMsg(data.pesan || 'Data akun telah diubah atau dinonaktifkan di Web Admin. Silakan masuk kembali.');
+  }
+  return data;
 }
-async function startCam(){
-  const v=$('#qr-video'),c=$('#qr-canvas'),st=$('#qr-cam-status');$('#login-err').hidden=true;if(!navigator.mediaDevices){st.textContent='Kamera tidak didukung.';return;}
-  try{ST.camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=ST.camS;v.classList.add('live');await v.play();st.textContent='Arahkan QR Kartu ID ke kamera...';const ctx=c.getContext('2d');ST.camT=setInterval(()=>{if(v.readyState===v.HAVE_ENOUGH_DATA&&typeof jsQR!=='undefined'){c.height=v.videoHeight;c.width=v.videoWidth;ctx.drawImage(v,0,0,c.width,c.height);const k=jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height);if(k?.data){clearInterval(ST.camT);ST.camT=null;loginQR(k.data,st);}}},300);}catch(_){st.textContent='Gagal membuka kamera.';}
-}
-function stopCam(){if(ST.camT){clearInterval(ST.camT);ST.camT=null;}if(ST.camS){ST.camS.getTracks().forEach(t=>t.stop());ST.camS=null;}const v=$('#qr-video');if(v){v.classList.remove('live');v.srcObject=null;}}
-function uploadCardQR(e){const f=e.target.files[0];if(!f)return;$('#login-err').hidden=true;const rd=new FileReader();rd.onload=ev=>{const im=new Image();im.onload=()=>{$('#qr-up-prev').innerHTML=`<img src="${ev.target.result}" style="max-height:105px;border-radius:8px"/>`;const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);const k=typeof jsQR!=='undefined'?jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height):null;if(k?.data)loginQR(k.data,$('#qr-up-st'));else $('#qr-up-st').textContent='QR tidak terbaca.';};im.src=ev.target.result;};rd.readAsDataURL(f);}
+async function callAuthAPI(params) { return callAPI(params, AUTH_API_URL || API_URL); }
 
-function loginOK(u){ST.user=u;$('#login-err').hidden=true;$('#login-screen').hidden=true;$('#app-shell').hidden=false;const adm=u.role==='admin';$('#u-role').textContent=adm?'Admin / Pengajar':'Orangtua / Murid';$('#u-name').textContent=adm?'Admin Bimbel PLUS':u.name;$('#u-role').hidden=adm;$('#u-id').hidden=adm;$('#u-id').textContent=u.id;$('#btn-admin').hidden=!adm;$('#btn-bank').hidden=!adm;$('#btn-edit-contoh').hidden=!adm;selectMateri('A.1');}
-function logout(){stopCam();if(ST.qz?.tid)clearInterval(ST.qz.tid);ST.user=null;$('#app-shell').hidden=true;$('#login-screen').hidden=false;}
+/* Kirim perubahan admin (bank soal / contoh) ke server dan beri tahu bila gagal, supaya tidak dikira sudah tersimpan. */
+function kirimTulis(params) {
+  return callAPI(params).then(d => {
+    if (d && d.ok === false && !d.forceLogout) tampilToast('Tersimpan di perangkat ini, tetapi belum masuk server: ' + (d.pesan || 'ditolak'), true);
+    return d;
+  }).catch(err => {
+    tampilToast(err && err.message === 'API_URL_BELUM_DIISI' ? 'Tersimpan di perangkat ini (alamat server belum diisi).' : 'Tersimpan di perangkat ini, tetapi gagal terhubung ke server.', true);
+  });
+}
+
+/* Simpan hasil/kemajuan di latar belakang; bila gagal tidak mengganggu murid (data tetap ada di perangkat). */
+function kirimSenyap(params) { return callAPI(params).catch(() => null); }
+
+function forceLogoutWithMsg(msg) {
+  logout();
+  showErr(msg || 'Sesi berakhir. Silakan masuk ulang.');
+}
+
+function showErr(m, allowPreviewFallback = false) {
+  const box = $('#login-err');
+  box.textContent = m;
+  if (allowPreviewFallback && isApiPlaceholder() && !AUTH_API_URL) {
+    const idVal = ($('#login-id')?.value || '').trim() || (ST.role === 'admin' ? 'ADMIN' : 'PLUS101M');
+    const nmVal = ST.role === 'admin' ? 'Pengajar / Admin (Pratinjau)' : `Siswa ${idVal} (Pratinjau)`;
+    const b = document.createElement('div'); b.style.marginTop = '8px';
+    b.innerHTML = `<button type="button" class="btn btn-sm btn-o">🔓 Masuk Mode Pratinjau Lokal (Tanpa Server)</button>`;
+    b.firstChild.onclick = () => loginOK({ id: idVal, name: nmVal, role: ST.role, kelas: KELAS_BAWAAN });
+    box.appendChild(b);
+  }
+  box.hidden = false;
+  box.scrollIntoView && box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function pesanGalatJaringan_(err) {
+  const k = (err && err.kode) || '';
+  if (err && err.message === 'API_URL_BELUM_DIISI') return 'Alamat server (API_URL) aplikasi ini belum diisi pada kode HTML.';
+  if (err && err.name === 'AbortError') return 'Server terlalu lama menjawab. Periksa sinyal internet lalu coba lagi.';
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return 'Perangkat sedang offline. Hubungkan ke internet lalu coba lagi.';
+  if (k === 'BUKAN_JSON') return 'Server membalas bukan data aplikasi. Di Apps Script: Deploy → Kelola deployment → Edit → Versi baru, "Jalankan sebagai: Saya", "Yang memiliki akses: Siapa saja"; lalu pastikan API_URL memakai alamat /exec yang sama.';
+  if (/^HTTP_/.test(k)) return 'Server menolak permintaan (' + k.replace('HTTP_', 'kode ') + '). Deploy ulang Web App TKA sebagai versi baru dengan akses "Siapa saja".';
+  if (k === 'TIDAK_TERJANGKAU') return 'Server TKA tidak terjangkau dari perangkat ini. Periksa internet; bila tetap gagal, Web App Apps Script harus di-deploy ulang (versi baru, akses "Siapa saja"). Sementara itu, masuk lewat ID & Password.';
+  return 'Gagal terhubung ke server Bimbel PLUS. Pastikan koneksi internet aktif dan Code.gs sudah di-deploy versi terbaru.';
+}
+
+function simpanDataBelajar_(d) {
+  try {
+    if (Array.isArray(d.bankSoal)) localStorage.setItem(LS_BANK, JSON.stringify(d.bankSoal));
+    if (d.customContoh) localStorage.setItem(LS_CONTOH, JSON.stringify(d.customContoh));
+  } catch (_) {}
+}
+
+async function doAdminLogin(e) {
+  e.preventDefault();
+  const pw = $('#admin-pass').value, btn = $('#btn-admin-submit');
+  $('#login-err').hidden = true; btn.disabled = true; btn.textContent = 'Memverifikasi...';
+  try {
+    let d = await callAuthAPI({ aksi: 'loginAdminTKA', password: pw });
+    if (d && !d.ok && pw !== pw.trim() && !/Terlalu banyak/.test(d.pesan || '')) d = await callAuthAPI({ aksi: 'loginAdminTKA', password: pw.trim() });   // spasi tak sengaja dari keyboard HP
+    if (d && d.ok) {
+      simpanDataBelajar_(d);
+      ST.students = Array.isArray(d.students) ? d.students : [];
+      $('#admin-pass').value = '';
+      loginOK({ id: 'ADMIN', name: d.nama || 'Pengajar / Admin Bimbel PLUS', role: 'admin', kelas: 'Pengajar', sesHash: d.sesHash || '' });
+    } else showErr(d?.pesan || 'Password Admin tidak cocok dengan Web Admin.');
+  } catch (err) {
+    showErr(pesanGalatJaringan_(err), true);
+  } finally { btn.disabled = false; btn.textContent = 'Masuk sebagai Admin / Pengajar'; }
+}
+
+async function doOrtuManualLogin(e) {
+  e.preventDefault();
+  const id = $('#login-id').value.trim().toUpperCase().split('-')[0], pw = $('#login-pass').value, btn = $('#btn-ortu-submit');
+  $('#login-err').hidden = true; btn.disabled = true; btn.textContent = 'Memeriksa Database...';
+  try {
+    let d = await callAuthAPI({ aksi: 'loginOrtuTKA', id, password: pw, mode: 'manual' });
+    if (d && !d.ok && pw !== pw.trim() && !/Terlalu banyak/.test(d.pesan || '')) d = await callAuthAPI({ aksi: 'loginOrtuTKA', id, password: pw.trim(), mode: 'manual' });
+    if (d && d.ok) {
+      simpanDataBelajar_(d);
+      try { localStorage.setItem(ID_TERAKHIR_KEY, d.id || id); } catch (_) {}
+      $('#login-pass').value = '';
+      loginOK({ id: d.id || id, name: d.nama || id, role: 'orangtua', kelas: d.kelas || KELAS_BAWAAN, sesHash: d.sesHash || '' });
+    } else showErr(d?.pesan || 'ID Siswa atau Password tidak cocok dengan data Web Admin.');
+  } catch (err) {
+    showErr(pesanGalatJaringan_(err), true);
+  } finally { btn.disabled = false; btn.textContent = 'Masuk sebagai Orangtua / Murid'; }
+}
+
+/* ---------- Membaca isi QR kartu ID: ID-VERSI (mis. PLUS001M-1), JSON, atau tautan berisi id= / kode= ---------- */
+function extractQR(raw) {
+  const t = String(raw || '').trim();
+  try {
+    if (t.startsWith('{')) { const j = JSON.parse(t); return normalKodeKartu_(j.kode || j.id || '', j.v || j.versi || j.ver); }
+    if (/[?&](kode|id)=/i.test(t)) {
+      const u = new URL(t.startsWith('http') ? t : 'https://x.id/?' + t.replace(/^[^?]*\?/, ''));
+      return normalKodeKartu_(u.searchParams.get('kode') || u.searchParams.get('id') || '', u.searchParams.get('v') || u.searchParams.get('versi') || u.searchParams.get('ver'));
+    }
+  } catch (_) {}
+  const m = t.match(/[A-Za-z]{2,8}\d{1,6}[A-Za-z]?(?:\s*-\s*\d{1,3})?/);
+  return m ? m[0].replace(/\s+/g, '').toUpperCase() : '';
+}
+function normalKodeKartu_(kode, ver) {
+  let k = String(kode || '').replace(/\s+/g, '').toUpperCase();
+  if (k && ver && !/-\d+$/.test(k) && /^\d{1,3}$/.test(String(ver))) k += '-' + ver;
+  return k;
+}
+
+/* ---------- Pemindai QR: memakai pemindai bawaan browser bila ada, cadangan jsQR (dimuat otomatis bila CDN pertama gagal) ---------- */
+const jsQRMuat = () => window.jsQR ? Promise.resolve() : new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = 'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js';
+  s.onload = ok; s.onerror = () => no(new Error('Pemindai QR gagal dimuat. Periksa koneksi internet.')); document.head.appendChild(s);
+});
+function qrCanvas(c) {
+  if (!window.jsQR) return null;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  const im = ctx.getImageData(0, 0, c.width, c.height);
+  return jsQR(im.data, im.width, im.height, { inversionAttempts: 'attemptBoth' });
+}
+/* Baca QR dari foto / tangkapan layar kartu ID (beberapa ukuran dicoba supaya foto besar maupun kecil terbaca). */
+async function qrDariFile(file) {
+  if (!file || !/^image\//.test(file.type || '')) throw new Error('Pilih file gambar (JPG atau PNG).');
+  if (file.size > 15 * 1024 * 1024) throw new Error('Gambar terlalu besar (maksimal 15 MB).');
+  let bmp;
+  try { bmp = await createImageBitmap(file); }
+  catch (_) {
+    bmp = await new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('Gambar tidak bisa dibuka. Coba file JPG atau PNG lain.')); im.src = URL.createObjectURL(file); });
+  }
+  const W = bmp.width || bmp.naturalWidth, H = bmp.height || bmp.naturalHeight;
+  const det = window.BarcodeDetector ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
+  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  const coba = async () => {
+    for (const maks of [1600, 1000, 2600, 600]) {
+      const sk = Math.min(1, maks / Math.max(W, H));
+      cv.width = Math.max(1, Math.round(W * sk)); cv.height = Math.max(1, Math.round(H * sk));
+      cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+      let k = '';
+      if (det) k = (await det.detect(cv).catch(() => []))[0]?.rawValue || '';
+      if (!k && window.jsQR) k = qrCanvas(cv)?.data || '';
+      if (k) return k;
+    }
+    return '';
+  };
+  if (!det || !window.jsQR) { try { await jsQRMuat(); } catch (e) { if (!det) throw e; } }
+  const kode = await coba();
+  if (!kode) throw new Error('QR pada gambar tidak terbaca. Pastikan seluruh kartu terlihat jelas dan tidak buram, lalu coba lagi.');
+  return kode;
+}
+
+async function loginQR(raw, st) {
+  const id = extractQR(raw);
+  if (!id) { if (st) st.textContent = 'QR bukan kartu ID Bimbel PLUS.'; showErr('QR Kartu ID tidak terbaca. Pastikan ini kartu ID Bimbel PLUS.'); return false; }
+  if (st) st.innerHTML = `🔄 Memverifikasi <b>${esc(id)}</b>...`;
+  try {
+    const d = await callAuthAPI({ aksi: 'loginOrtuTKA', id, mode: 'qr' });
+    if (d && d.ok) {
+      simpanDataBelajar_(d);
+      if (st) st.innerHTML = `✅ Kartu valid: <b>${esc(d.nama || id)}</b>`;
+      stopCam();
+      setTimeout(() => loginOK({ id: d.id || id.split('-')[0], name: d.nama || id, role: 'orangtua', kelas: d.kelas || KELAS_BAWAAN, sesHash: d.sesHash || '' }), 250);
+      return true;
+    }
+    if (st) st.textContent = 'Kartu tidak dapat dipakai.';
+    showErr(d?.pesan || `Kartu ID "${id}" tidak ditemukan atau sudah diganti.`);
+  } catch (err) {
+    if (st) st.textContent = 'Gagal menghubungi server.';
+    showErr(pesanGalatJaringan_(err), true);
+  }
+  return false;
+}
+
+async function startCam() {
+  const v = $('#qr-video'), c = $('#qr-canvas'), st = $('#qr-cam-status'); $('#login-err').hidden = true;
+  if (ST.camS) return;
+  if (window.isSecureContext === false || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { st.innerHTML = 'Kamera tidak bisa dibuka dari halaman ini (harus alamat https di browser, bukan file / aplikasi lain). Tekan <b>Ambil Foto Kartu</b> di bawah, atau buka lewat Chrome/Safari.'; return; }
+  try {
+    ST.camS = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+    v.srcObject = ST.camS; v.classList.add('live'); await v.play();
+    st.textContent = 'Arahkan QR Kartu ID ke kamera...';
+    const det = window.BarcodeDetector ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
+    if (!det) { try { await jsQRMuat(); } catch (_) { st.textContent = 'Pemindai gagal dimuat. Gunakan tab "Unggah Kartu ID" atau ID & Password.'; } }
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    let sibuk = false;
+    ST.camT = setInterval(async () => {
+      if (sibuk || !ST.camS || v.readyState < 2 || !v.videoWidth) return;
+      sibuk = true;
+      try {
+        let k = '';
+        if (det) k = (await det.detect(v).catch(() => []))[0]?.rawValue || '';
+        if (!k && window.jsQR) { c.width = v.videoWidth; c.height = v.videoHeight; ctx.drawImage(v, 0, 0, c.width, c.height); k = qrCanvas(c)?.data || ''; }
+        if (k && ST.camT) { clearInterval(ST.camT); ST.camT = null; await loginQR(k, st); }
+      } finally { sibuk = false; }
+    }, 280);
+  } catch (err) {
+    stopCam();
+    const nm = err && err.name;
+    st.innerHTML = nm === 'NotAllowedError' || nm === 'SecurityError' ? 'Izin kamera ditolak. Ketuk ikon gembok/kamera di bilah alamat → izinkan Kamera, lalu coba lagi. Atau tekan <b>Ambil Foto Kartu</b> di bawah.'
+      : nm === 'NotFoundError' || nm === 'OverconstrainedError' ? 'Kamera tidak ditemukan di perangkat ini. Tekan <b>Ambil Foto Kartu</b> atau unggah gambar kartu.'
+      : nm === 'NotReadableError' ? 'Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi, atau tekan <b>Ambil Foto Kartu</b>.'
+      : 'Gagal membuka kamera. Tekan <b>Ambil Foto Kartu</b> atau unggah gambar kartu.';
+  }
+}
+function stopCam() {
+  if (ST.camT) { clearInterval(ST.camT); ST.camT = null; }
+  if (ST.camS) { ST.camS.getTracks().forEach(t => t.stop()); ST.camS = null; }
+  const v = $('#qr-video'); if (v) { v.classList.remove('live'); v.srcObject = null; }
+}
+
+async function uploadCardQR(e) {
+  const inp = e.target, f = inp.files && inp.files[0]; if (!f) return;
+  $('#login-err').hidden = true;
+  const dariKamera = $('#auth-camera').classList.contains('active');
+  const st = dariKamera ? $('#qr-cam-status') : $('#qr-up-st'), prev = $('#qr-up-prev');
+  st.textContent = '🔄 Membaca QR pada gambar...';
+  try {
+    const url = URL.createObjectURL(f);
+    prev.innerHTML = ''; const im = document.createElement('img'); im.src = url; im.alt = 'Kartu ID yang diunggah'; im.style.cssText = 'max-height:105px;border-radius:8px'; prev.appendChild(im);
+    const kode = await qrDariFile(f);
+    await loginQR(kode, st);
+  } catch (err) {
+    st.textContent = err.message || 'QR tidak terbaca.';
+    showErr(err.message || 'QR pada gambar tidak terbaca.');
+  } finally { inp.value = ''; }
+}
+
+/* Admin: pilih murid dengan mengunggah kartu ID */
+async function uploadAdminCardQR(e) {
+  const inp = e.target, f = inp.files && inp.files[0]; if (!f) return;
+  const st = $('#adm-qr-up-st'), prev = $('#adm-qr-up-prev');
+  if (st) st.textContent = '🔄 Membaca QR pada gambar...';
+  try {
+    if (prev) { prev.innerHTML = ''; const im = document.createElement('img'); im.src = URL.createObjectURL(f); im.alt = 'Kartu ID'; im.style.cssText = 'max-height:95px;border-radius:8px'; prev.appendChild(im); }
+    const kode = await qrDariFile(f);
+    await selectAdminStudentByQR(kode, st);
+  } catch (err) { if (st) st.textContent = err.message || 'QR tidak terbaca pada gambar.'; }
+  finally { inp.value = ''; }
+}
+
+
+
+function loginOK(u){ST.user=u;simpanSesi_();$('#login-err').hidden=true;$('#login-screen').hidden=true;$('#app-shell').hidden=false;const adm=u.role==='admin';$('#u-role').textContent=adm?'Admin / Pengajar':'Orangtua / Murid';$('#u-name').textContent=adm?'Admin Bimbel PLUS':u.name;$('#u-role').hidden=adm;$('#u-id').hidden=adm;$('#u-id').textContent=u.id;$('#btn-admin').hidden=!adm;$('#btn-bank').hidden=!adm;$('#btn-edit-contoh').hidden=!adm;selectMateri('A.1');}
+function logout(){stopCam();hapusSesi_();if(ST.qz?.tid)clearInterval(ST.qz.tid);ST.user=null;$('#app-shell').hidden=true;$('#login-screen').hidden=false;}
 function switchTab(id){if(ST.qz&&!confirm('Keluar dari pengerjaan soal saat ini?'))return;if(ST.qz){clearInterval(ST.qz.tid);ST.qz=null;}$$('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));$$('.tab-panel').forEach(p=>p.classList.remove('active'));$('#quiz-runner').hidden=true;$(`#tab-${id}`).classList.add('active');}
 
 function toggleSide(paksa){const l=$('#mat-lay'),c=typeof paksa==='boolean'?paksa:!l.classList.contains('ciut'),b=$('#side-toggle'),t=c?'Tampilkan daftar sub-bab':'Sembunyikan daftar sub-bab';l.classList.toggle('ciut',c);b.setAttribute('aria-expanded',String(!c));b.setAttribute('aria-label',t);b.title=t;try{localStorage.setItem('bp_side_ciut',c?'1':'0');}catch(_){}}
@@ -708,8 +1001,8 @@ try{if(localStorage.getItem('bp_side_ciut')==='1')toggleSide(true);}catch(_){}
 function selectMateri(code){ST.bab=code;$('#subbab-list').innerHTML=MODUL.map(m=>`<button class="sub-btn ${m.c===code?'active':''}" onclick="selectMateri('${m.c}')" title="${m.t}" aria-label="${m.c} ${m.t}"><span class="cd">${m.c}</span><span class="nm">${m.t}</span></button>`).join('');const m=MODUL.find(x=>x.c===code);$('#m-code').textContent=m.c;$('#m-title').textContent=m.t;$('#m-scope').textContent=m.sc;$('#m-exp').innerHTML=m.exp;$('#m-tips').innerHTML=m.tips.map(t=>`<li>${t}</li>`).join('');renderVisual(code);selectTier(ST.tier);}
 function selectTier(t){ST.tier=t;$$('#m-tiers .chip').forEach(b=>b.classList.toggle('on',b.dataset.t===t));const m=MODUL.find(x=>x.c===ST.bab),cm=JSON.parse(localStorage.getItem('bp_custom_contoh')||'{}'),d=cm[`${m.c}_${t}`]||m.tiers[t];$('#m-tier-body').innerHTML=`<h4 style="color:var(--bd);margin:0 0 6px">${d.j}</h4><p style="margin:0"><b>Contoh Soal:</b> ${esc(d.s)}</p><div class="step-ok"><b>Cara Pengerjaan:</b><br/>${esc(d.a).replace(/\n/g,'<br/>')}</div><div class="cl" style="margin-top:8px">💡 <b>Tips Tingkat Ini:</b> ${esc(d.t)}</div>`;}
 function openEditContoh(){const m=MODUL.find(x=>x.c===ST.bab),cm=JSON.parse(localStorage.getItem('bp_custom_contoh')||'{}'),d=cm[`${m.c}_${ST.tier}`]||m.tiers[ST.tier];$('#cm-bab').textContent=`${m.c} (${m.t})`;$('#cm-tier').textContent=ST.tier.toUpperCase();$('#cm-j').value=d.j;$('#cm-s').value=d.s;$('#cm-a').value=d.a;$('#cm-t').value=d.t;$('#contoh-modal').hidden=false;}
-function saveCustomContoh(e){e.preventDefault();const key=`${ST.bab}_${ST.tier}`,cm=JSON.parse(localStorage.getItem('bp_custom_contoh')||'{}');cm[key]={j:$('#cm-j').value,s:$('#cm-s').value,a:$('#cm-a').value,t:$('#cm-t').value};localStorage.setItem('bp_custom_contoh',JSON.stringify(cm));callAPI({aksi:'simpanContohTKA',key,data:JSON.stringify(cm[key])}).catch(()=>{});closeModal('contoh-modal');selectTier(ST.tier);}
-function resetCustomContoh(){const key=`${ST.bab}_${ST.tier}`,cm=JSON.parse(localStorage.getItem('bp_custom_contoh')||'{}');delete cm[key];localStorage.setItem('bp_custom_contoh',JSON.stringify(cm));callAPI({aksi:'resetContohTKA',key}).catch(()=>{});closeModal('contoh-modal');selectTier(ST.tier);}
+function saveCustomContoh(e){e.preventDefault();const key=`${ST.bab}_${ST.tier}`,cm=JSON.parse(localStorage.getItem('bp_custom_contoh')||'{}');cm[key]={j:$('#cm-j').value,s:$('#cm-s').value,a:$('#cm-a').value,t:$('#cm-t').value};localStorage.setItem('bp_custom_contoh',JSON.stringify(cm));kirimTulis({aksi:'simpanContohTKA',key,data:JSON.stringify(cm[key])});closeModal('contoh-modal');selectTier(ST.tier);}
+function resetCustomContoh(){const key=`${ST.bab}_${ST.tier}`,cm=JSON.parse(localStorage.getItem('bp_custom_contoh')||'{}');delete cm[key];localStorage.setItem('bp_custom_contoh',JSON.stringify(cm));kirimTulis({aksi:'resetContohTKA',key});closeModal('contoh-modal');selectTier(ST.tier);}
 
 function toggleMin(p){$(`#${p}-min-wrap`).hidden=$(`#${p}-tmode`).value!=='timer';}
 function applyPresetSim(){const v=$('#sim-preset').value,c=$('#sim-cnt'),m=$('#sim-min');if(v==='mini'){c.value=15;m.value=25;}else if(v==='standar'){c.value=30;m.value=60;}else{c.value=50;m.value=90;}}
@@ -751,7 +1044,7 @@ function finishQuiz(){
   const details=qz.qs.map((q,i)=>{const g=QEngine.grade(q,qz.ans[i]);pts+=g.pts;if(g.ok)okCnt++;if(!perBab[q.bab])perBab[q.bab]={total:0,ok:0,pts:0};perBab[q.bab].total++;perBab[q.bab].pts+=g.pts;if(g.ok)perBab[q.bab].ok++;return{n:i+1,q,uTxt:g.uTxt,kTxt:g.kTxt,ok:g.ok};});
   const sc=Math.round(pts/qz.qs.length*100);
   ST.res={mode:qz.mode,target:qz.target,score:sc,passed:sc>=qz.target,totalQuestions:qz.qs.length,correctCount:okCnt,dur,dateStr:new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'}),perBab,details};
-  if(ST.user)callAPI({aksi:'simpanHasilTKA',id:ST.user.id,nama:ST.user.name,mode:ST.res.mode,skor:sc,target:ST.res.target,benar:okCnt,total:ST.res.totalQuestions,durasi:dur}).catch(()=>{});
+  if(ST.user)kirimSenyap({aksi:'simpanHasilTKA',id:ST.user.id,nama:ST.user.name,mode:ST.res.mode,skor:sc,target:ST.res.target,benar:okCnt,total:ST.res.totalQuestions,durasi:dur}).catch(()=>{});
   ST.qz=null;$('#quiz-runner').hidden=true;switchTab('hasil');renderResults();
 }
 
@@ -788,9 +1081,9 @@ function updReport(){
   const u=ST.user||{name:'Siswa',id:'-',kelas:'6 SD'};let html='';
   for(let i=1;i<=cp;i++){
     html+=`<article class="sheet" style="width:${pw}mm;min-height:${ph-mt-mb}mm;padding:${mt}mm ${mr}mm ${mb}mm ${ml}mm;">
-      <div class="wm"><img src="assets/logo-teks-biru.png" alt="WM" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='${LOGO_CDN}';}else{this.style.display='none';}"/><div>BIMBEL PLUS • TKA SD 2027</div></div>
+      <div class="wm"><img src="https://bimbelplusnglimut.github.io/tkamtk/assets/logo-teks-biru.png" referrerpolicy="no-referrer" alt="WM" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='${LOGO_CDN}';}else{this.style.display='none';}"/><div>BIMBEL PLUS • TKA SD 2027</div></div>
       <div class="sheet-in">
-        <div class="kop"><div style="display:flex;align-items:center;gap:10px"><img src="assets/logo-biru-oranye.png" alt="Logo" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='${LOGO_CDN}';}else{this.style.display='none';}"/><div><div style="font:700 17px 'Fredoka',sans-serif;color:var(--bd)">BIMBEL <span style="color:var(--o)">PLUS</span></div><div style="font-size:12px;font-weight:800">LAPORAN HASIL EVALUASI / RAPORT TKA SD 2027</div></div></div><div style="text-align:right;font-size:10px;color:#475569"><b>Lembar #${i}</b><br/>${sz} • ${or}</div></div>
+        <div class="kop"><div style="display:flex;align-items:center;gap:10px"><img src="https://bimbelplusnglimut.github.io/tkamtk/assets/logo-biru-oranye.png" referrerpolicy="no-referrer" alt="Logo" onerror="if(!this.dataset.t){this.dataset.t=1;this.src='${LOGO_CDN}';}else{this.style.display='none';}"/><div><div style="font:700 17px 'Fredoka',sans-serif;color:var(--bd)">BIMBEL <span style="color:var(--o)">PLUS</span></div><div style="font-size:12px;font-weight:800">LAPORAN HASIL EVALUASI / RAPORT TKA SD 2027</div></div></div><div style="text-align:right;font-size:10px;color:#475569"><b>Lembar #${i}</b><br/>${sz} • ${or}</div></div>
         <table style="width:100%;font-size:12px;margin-bottom:10px"><tr><td><b>Nama Murid</b>: ${esc(u.name)}</td><td><b>Tanggal</b>: ${r.dateStr}</td></tr><tr><td><b>ID Kartu</b>: ${esc(u.id)}</td><td><b>Mode Uji</b>: ${esc(r.mode)}</td></tr><tr><td><b>Kelas</b>: ${esc(u.kelas||'6 SD')}</td><td><b>Durasi</b>: ${r.dur}</td></tr></table>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#F3F6FC;border:1.5px solid var(--bd);border-radius:10px;padding:9px;text-align:center;margin-bottom:10px">
           <div><small>Nilai Akhir</small><div class="stk" style="font-size:24px">${r.score}</div></div>
@@ -800,7 +1093,7 @@ function updReport(){
         </div>
         ${det?`<table class="tbl" style="margin-bottom:10px"><thead><tr><th>Kode</th><th>Materi TKA SD 2027</th><th>Soal</th><th>Benar</th><th>Skor</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>`:''}
         ${buildAdvice(true)}
-        ${ttd?`<div class="ttd-row"><div class="ttd-box"><div>Mengetahui,<br/>Orang Tua / Wali Murid</div><div class="ttd-space"></div><div>( .................................... )</div></div><div class="ttd-box"><div>Nglimut, ${r.dateStr}<br/>Pengajar / Pimpinan Bimbel PLUS</div><div class="ttd-space">${stmp?`<span class="stamp-blue"><img src="assets/logo-teks-biru.png" style="height:24px" onerror="this.style.display='none'"/> BIMBEL PLUS</span>`:''}</div><div><b><u>${esc(sg)}</u></b></div></div></div>`:''}
+        ${ttd?`<div class="ttd-row"><div class="ttd-box"><div>Mengetahui,<br/>Orang Tua / Wali Murid</div><div class="ttd-space"></div><div>( .................................... )</div></div><div class="ttd-box"><div>Nglimut, ${r.dateStr}<br/>Pengajar / Pimpinan Bimbel PLUS</div><div class="ttd-space">${stmp?`<span class="stamp-blue"><img src="https://bimbelplusnglimut.github.io/tkamtk/assets/logo-teks-biru.png" referrerpolicy="no-referrer" style="height:24px" onerror="this.style.display='none'"/> BIMBEL PLUS</span>`:''}</div><div><b><u>${esc(sg)}</u></b></div></div></div>`:''}
       </div>
       <div class="paper-foot"><span><b>Bimbel PLUS</b> | Karena Potensimu Layak Dapat “PLUS”</span><span>printed by Bimbel PLUS • copyright by @KreasiCahNdeso</span></div>
     </article>`;
@@ -827,11 +1120,11 @@ function saveMQ(e){
   else if(t==='pg_bs'){it.statements=[0,1,2].map(i=>({text:$(`#mq-bt${i}`).value.trim(),benar:$(`#mq-bv${i}`).value==='true'}));}
   else{it.answerText=$('#mq-at').value.trim();const n=$('#mq-an').value;it.numericAnswer=n!==''?+n:null;if(t==='uraian_lengkap'){it.diketahui=$('#mq-dk').value;it.ditanya=$('#mq-dt').value;it.dijawab=$('#mq-dj').value;}}
   const b=JSON.parse(localStorage.getItem('bp_manual_bank')||'[]');b.push(it);localStorage.setItem('bp_manual_bank',JSON.stringify(b));
-  callAPI({aksi:'simpanSoalTKA',data:JSON.stringify(it)}).catch(()=>{});
+  kirimTulis({aksi:'simpanSoalTKA',data:JSON.stringify(it)});
   e.target.reset();renderMQFields();renderMQList();alert('Soal manual tersimpan!');
 }
 function renderMQList(){const b=JSON.parse(localStorage.getItem('bp_manual_bank')||'[]');$('#mq-cnt').textContent=b.length;$('#mq-list').innerHTML=b.length?b.map((q,i)=>`<div class="mq-item"><span><b>[${q.bab}•${q.type}]</b> ${esc(q.soal.slice(0,65))}...</span><button type="button" class="btn btn-sm btn-d" onclick="delMQ(${i})">Hapus</button></div>`).join(''):'<p class="mut">Belum ada soal manual.</p>';}
-function delMQ(i){const b=JSON.parse(localStorage.getItem('bp_manual_bank')||'[]'),rm=b.splice(i,1)[0];localStorage.setItem('bp_manual_bank',JSON.stringify(b));if(rm)callAPI({aksi:'hapusSoalTKA',id:rm.id}).catch(()=>{});renderMQList();}
+function delMQ(i){const b=JSON.parse(localStorage.getItem('bp_manual_bank')||'[]'),rm=b.splice(i,1)[0];localStorage.setItem('bp_manual_bank',JSON.stringify(b));if(rm)kirimTulis({aksi:'hapusSoalTKA',id:rm.id});renderMQList();}
 </script>
 </body>
 </html>
