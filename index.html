@@ -260,7 +260,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
       <div class="h-right">
         <div class="u-chip"><span id="u-role" class="badge b-org">Murid</span><div><div id="u-name" style="font-size:13px;font-weight:800">Siswa</div><div id="u-id" style="font-size:11px;color:#BAE6FD">-</div></div></div>
         <button type="button" id="btn-admin" class="btn btn-sm btn-o" onclick="openAdmin()" hidden>⚙️ Bank Soal Manual</button>
-        <button type="button" class="btn btn-sm btn-l" onclick="logout()">Keluar</button>
+        <button type="button" class="btn btn-sm btn-l" onclick="PLUSSuara.atur()" title="Pilih suara Zed dan Zoe">🎙️ Suara</button><button type="button" class="btn btn-sm btn-l" onclick="logout()">Keluar</button>
       </div>
     </div>
     <div class="nav-bar"><div class="nav-in">
@@ -415,7 +415,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--b);box-s
 </div>
 
 <script>
-const API_URL='https://script.google.com/macros/s/AKfycbzBouKsbvZdPJ_DKunUt9BVDQ26wZ2ejdcmkEa2r3lU3XQaZmKEdGW-IPw7gv9KdTMG/exec';
+const API_URL='https://script.google.com/macros/s/AKfycbylFLKJncPxCFwwx7rQCFUReLPogVPdPTxOcL31SjGz1Ms4xLdncYjV3eFLHxiaPmu4/exec';
 const LOGO_CDN='https://lh3.googleusercontent.com/d/1_I7wdpTdtpM_W0O5hvasXUCb3xZ31zG-';
 const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -461,15 +461,67 @@ const PLUSSuara = (function () {
       e.textContent = t; e.style.display = 'block'; clearTimeout(tmPesan); tmPesan = setTimeout(() => { e.style.display = 'none'; }, ms || 5200);
     } catch (_) {}
   }
-  const perempuanRe = /\b(gadis|damayanti|siti|wanita|perempuan|female|woman|zira|samantha|aria|jenny|ayu|sari|dewi|putri)\b|-idc-|-ida-/i;
-  const lakiRe = /\b(ardi|ardhi|laki|pria|male|man|budi|andi|raka|david|mark|alex|daniel|guy|bagus|joko)\b|-idb-|-idd-/i;
+  /* Daftar nama suara (Windows/Android/iOS/macOS/Chrome). Zoe SELALU diutamakan suara perempuan; bila perangkat tidak punya
+     suara yang jelas perempuan, nada dinaikkan dan pengguna bisa memilih sendiri lewat tombol "🎙️ Suara" (disimpan di perangkat). */
+  const perempuanRe = /\b(gadis|damayanti|siti|wanita|perempuan|female|woman|zira|samantha|aria|jenny|ayu|sari|dewi|putri|indah|ratna|intan|maya|rina|sinta|citra|fitri|lestari|kartika|google bahasa indonesia|google indonesian)\b|-id[ac]-|-idc|-ida/i;
+  const lakiRe = /\b(ardi|ardhi|andika|laki|pria|male|man|budi|andi|raka|david|mark|alex|daniel|guy|bagus|joko|agus|adi|eko|rizki)\b|-id[bd]-|-idb|-idd/i;
+  const PREF = 'plus_suara_pilih_v1';
+  function bacaPref() { try { return JSON.parse(localStorage.getItem(PREF) || '{}') || {}; } catch (_) { return {}; } }
+  function simpanPref(o) { try { localStorage.setItem(PREF, JSON.stringify(o)); } catch (_) {} }
+  const idSaja = () => voices.filter(v => /^id([-_]|$)|indones/i.test((v.lang || '') + ' ' + (v.name || '')));
+  const jenisSuara = v => perempuanRe.test(v.name || '') ? 'p' : (lakiRe.test(v.name || '') ? 'l' : '?');
+  let sudahTegur = false;
   function pilih(tokoh) {
     muat();
-    const idv = voices.filter(v => /^id([-_]|$)|indones/i.test((v.lang || '') + ' ' + (v.name || '')));
-    if (!idv.length) return null;
-    const pr = idv.filter(v => perempuanRe.test(v.name)), lk = idv.filter(v => lakiRe.test(v.name) && !perempuanRe.test(v.name));
-    if (tokoh === 'zed') return lk[0] || idv.find(v => pr.indexOf(v) < 0) || idv[0];
-    return pr[0] || idv.find(v => v !== lk[0]) || idv[0];
+    const pf = bacaPref()[tokoh];
+    if (pf) { const f = voices.find(v => v.name === pf); if (f) return { v: f, pasti: true, pilihan: true }; }
+    const idv = idSaja();
+    if (!idv.length) return { v: null, pasti: false };
+    const pr = idv.filter(v => jenisSuara(v) === 'p'), lk = idv.filter(v => jenisSuara(v) === 'l'), tt = idv.filter(v => jenisSuara(v) === '?');
+    const zoeV = pr[0] || tt[0] || lk[0];
+    if (tokoh === 'zoe') return { v: zoeV, pasti: pr.length > 0 };
+    const zedV = lk[0] || tt.find(v => v !== zoeV) || tt[0] || pr.find(v => v !== zoeV) || idv[0];
+    return { v: zedV, pasti: lk.length > 0 };
+  }
+  function ambilSuara(tokoh) { return pilih(tokoh).v; }
+  /* Jendela pilih suara: daftar suara Bahasa Indonesia di perangkat, tombol Coba / Pakai untuk Zoe / Pakai untuk Zed. */
+  function atur() {
+    muat();
+    try { const lama = document.getElementById('suara-atur'); if (lama) lama.remove(); } catch (_) {}
+    const w = document.createElement('div'); w.id = 'suara-atur'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', 'Pilih suara Zed dan Zoe');
+    w.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:14px;font-family:inherit';
+    const k = document.createElement('div');
+    k.style.cssText = 'background:#fff;color:#0f172a;border-radius:18px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:18px 18px 14px;box-shadow:0 20px 60px rgba(0,0,0,.35)';
+    w.appendChild(k);
+    const h = document.createElement('div'); h.style.cssText = 'font-weight:800;font-size:18px'; h.textContent = '🎙️ Pilih suara Zed & Zoe'; k.appendChild(h);
+    const p = document.createElement('p'); p.style.cssText = 'font-size:13px;color:#475569;margin:6px 0 10px;line-height:1.5';
+    p.textContent = 'Ketuk Coba untuk mendengar. Pilih suara perempuan untuk Zoe dan suara laki-laki untuk Zed. Pilihan tersimpan di perangkat ini.'; k.appendChild(p);
+    const pf = bacaPref(), daftar = idSaja();
+    const mk = (t, fn, gaya) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.style.cssText = 'border:1px solid #cbd5e1;background:' + (gaya || '#f1f5f9') + ';border-radius:10px;padding:6px 10px;font-weight:700;font-size:12.5px;cursor:pointer;font-family:inherit'; b.onclick = fn; return b; };
+    const segar = () => { atur(); };
+    if (!daftar.length) {
+      const e = document.createElement('p'); e.style.cssText = 'font-size:13.5px;color:#b91c1c;font-weight:700'; e.textContent = 'Belum ada suara Bahasa Indonesia di perangkat ini. Buka Pengaturan → Bahasa → Output teks-ke-suara dan pasang suara Indonesia, lalu coba lagi.'; k.appendChild(e);
+    }
+    daftar.forEach(v => {
+      const r = document.createElement('div'); r.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid #e2e8f0;padding:8px 0';
+      const n = document.createElement('div'); n.style.cssText = 'flex:1 1 100%;font-size:13.5px;font-weight:700';
+      const j = jenisSuara(v);
+      n.textContent = (j === 'p' ? '♀ ' : j === 'l' ? '♂ ' : '• ') + v.name + (pf.zoe === v.name ? '  (Zoe)' : '') + (pf.zed === v.name ? '  (Zed)' : '');
+      r.appendChild(n);
+      r.appendChild(mk('▶ Coba', () => {
+        berhenti();
+        try { const u = new SpeechSynthesisUtterance('Halo, aku ' + (j === 'l' ? 'Zed' : 'Zoe') + '. Ayo belajar bersama!'); u.voice = v; u.lang = v.lang || 'id-ID'; u.pitch = 1; u.rate = 0.95; syn.speak(u); } catch (_) {}
+      }));
+      r.appendChild(mk('Pakai untuk Zoe', () => { const o = bacaPref(); o.zoe = v.name; simpanPref(o); segar(); }, '#fce7f3'));
+      r.appendChild(mk('Pakai untuk Zed', () => { const o = bacaPref(); o.zed = v.name; simpanPref(o); segar(); }, '#dbeafe'));
+      k.appendChild(r);
+    });
+    const f = document.createElement('div'); f.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;border-top:1px solid #e2e8f0;padding-top:10px;margin-top:6px';
+    f.appendChild(mk('Kembali otomatis', () => { simpanPref({}); segar(); }));
+    f.appendChild(mk('Tutup', () => { berhenti(); w.remove(); }, '#e0e7ff'));
+    k.appendChild(f);
+    w.addEventListener('click', e => { if (e.target === w) { berhenti(); w.remove(); } });
+    document.body.appendChild(w);
   }
   function bersihkan(t) {
     return String(t == null ? '' : t)
@@ -495,11 +547,13 @@ const PLUSSuara = (function () {
   function jalankan(bersih, tokoh, my) {
     if (my !== token) return;
     muat(); try { syn.resume(); } catch (_) {}
-    const v = pilih(tokoh), bagian = potong(bersih); let mulai = false, selesai = 0; aktif = true;
+    const pl = pilih(tokoh), v = pl.v, bagian = potong(bersih); let mulai = false, selesai = 0; aktif = true;
+    if (tokoh === 'zoe' && !pl.pasti && !sudahTegur) { sudahTegur = true; pesan('Suara perempuan belum terdeteksi di perangkat ini. Ketuk tombol 🎙️ Suara (di atas) untuk memilih suara Zoe.', 6500); }
     bagian.forEach(b => {
       const u = new SpeechSynthesisUtterance(b);
       if (v) { u.voice = v; u.lang = v.lang || 'id-ID'; } else u.lang = 'id-ID';
-      u.pitch = tokoh === 'zed' ? 0.82 : 1.24; u.rate = tokoh === 'zed' ? 0.93 : 0.95; u.volume = 1;
+      if (pl.pilihan) { u.pitch = tokoh === 'zed' ? 0.9 : 1.1; } else if (tokoh === 'zed') { u.pitch = pl.pasti ? 0.85 : 0.78; } else { u.pitch = pl.pasti ? 1.2 : 1.55; }
+      u.rate = tokoh === 'zed' ? 0.93 : 0.95; u.volume = 1;
       u.onstart = () => { mulai = true; clearTimeout(tmMulai); };
       u.onend = () => { if (my === token && ++selesai >= bagian.length) { aktif = false; kunci = ''; } };
       u.onerror = e => {
@@ -525,7 +579,7 @@ const PLUSSuara = (function () {
     pesan('🔊 ' + (tokoh === 'zed' ? 'Zed' : 'Zoe') + ' membaca… (ketuk lagi untuk berhenti)', 2200);
     return true;
   }
-  return { bicara, berhenti, bersihkan, tersedia: !!syn };
+  return { bicara, berhenti, bersihkan, atur, ambilSuara, tersedia: !!syn };
 })();
 const jsq = s => encodeURIComponent(String(s == null ? '' : s)).replace(/'/g, '%27');
 
